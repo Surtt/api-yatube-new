@@ -2,10 +2,11 @@ from django.urls import include, path
 from rest_framework import routers
 from rest_framework.authtoken import views
 
-from .views import PostViewSet
+from .views import GroupViewSet, PostViewSet
 
 router = routers.DefaultRouter()
 router.register(r'posts', PostViewSet, basename='posts')
+router.register(r'groups', GroupViewSet, basename='groups')
 
 
 urlpatterns = [
