@@ -2,11 +2,13 @@ from posts.models import Comment, Group, Post
 from rest_framework import serializers
 
 
-class PostSerializer(serializers.ModelSerializer):
+class AuthorBaseSerializer(serializers.ModelSerializer):
     author = serializers.SlugRelatedField(
         read_only=True, slug_field='username'
     )
 
+
+class PostSerializer(AuthorBaseSerializer):
     class Meta:
         model = Post
         fields = ('id', 'text', 'pub_date', 'author', 'image', 'group')
@@ -18,11 +20,7 @@ class GroupSerializer(serializers.ModelSerializer):
         fields = ('id', 'title', 'slug', 'description')
 
 
-class CommentSerializer(serializers.ModelSerializer):
-    author = serializers.SlugRelatedField(
-        read_only=True, slug_field='username'
-    )
-
+class CommentSerializer(AuthorBaseSerializer):
     class Meta:
         model = Comment
         fields = ('id', 'author', 'post', 'text', 'created')
